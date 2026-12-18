@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="326" viewBox="0 0 930 326">
+<title>Four ports, grant held through stalls and cancelled by reset</title>
+<rect width="930" height="326" rx="14" fill="#10283e"/>
+<text x="20" y="34" fill="#83e4cd" font-size="18" font-family="monospace">ROUND-ROBIN   /   4 PORTS</text>
+<text x="530" y="34" fill="#d6e5f1" font-size="15" font-family="monospace">Sampled at each rising clock edge</text>
+<text x="20" y="74" fill="#d6e5f1" font-size="15" font-family="monospace">cycle</text>
+<rect x="108" y="53" width="48" height="199" fill="#18344c"/>
+<text x="123" y="74" fill="#eef6ff" font-size="15" font-family="monospace">0</text>
+<rect x="158" y="53" width="48" height="199" fill="#18344c"/>
+<text x="173" y="74" fill="#eef6ff" font-size="15" font-family="monospace">1</text>
+<rect x="208" y="53" width="48" height="199" fill="#18344c"/>
+<text x="223" y="74" fill="#eef6ff" font-size="15" font-family="monospace">2</text>
+<rect x="258" y="53" width="48" height="199" fill="#18344c"/>
+<text x="273" y="74" fill="#eef6ff" font-size="15" font-family="monospace">3</text>
+<rect x="308" y="53" width="48" height="199" fill="#18344c"/>
+<text x="323" y="74" fill="#eef6ff" font-size="15" font-family="monospace">4</text>
+<rect x="358" y="53" width="48" height="199" fill="#18344c"/>
+<text x="373" y="74" fill="#eef6ff" font-size="15" font-family="monospace">5</text>
+<rect x="408" y="53" width="48" height="199" fill="#18344c"/>
+<text x="423" y="74" fill="#eef6ff" font-size="15" font-family="monospace">6</text>
+<rect x="458" y="53" width="48" height="199" fill="#274e60"/>
+<text x="473" y="74" fill="#eef6ff" font-size="15" font-family="monospace">7</text>
+<rect x="508" y="53" width="48" height="199" fill="#274e60"/>
+<text x="523" y="74" fill="#eef6ff" font-size="15" font-family="monospace">8</text>
+<rect x="558" y="53" width="48" height="199" fill="#274e60"/>
+<text x="573" y="74" fill="#eef6ff" font-size="15" font-family="monospace">9</text>
+<rect x="608" y="53" width="48" height="199" fill="#18344c"/>
+<text x="623" y="74" fill="#eef6ff" font-size="15" font-family="monospace">10</text>
+<rect x="658" y="53" width="48" height="199" fill="#18344c"/>
+<text x="673" y="74" fill="#eef6ff" font-size="15" font-family="monospace">11</text>
+<rect x="708" y="53" width="48" height="199" fill="#18344c"/>
+<text x="723" y="74" fill="#eef6ff" font-size="15" font-family="monospace">12</text>
+<rect x="758" y="53" width="48" height="199" fill="#553543"/>
+<text x="773" y="74" fill="#eef6ff" font-size="15" font-family="monospace">13</text>
+<rect x="808" y="53" width="48" height="199" fill="#18344c"/>
+<text x="823" y="74" fill="#eef6ff" font-size="15" font-family="monospace">14</text>
+<rect x="858" y="53" width="48" height="199" fill="#18344c"/>
+<text x="873" y="74" fill="#eef6ff" font-size="15" font-family="monospace">15</text>
+<text x="20" y="114" fill="#d6e5f1" font-size="15" font-family="monospace">rst_n</text>
+<path d="M108 117 V117 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M158 117 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M208 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M258 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M308 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M358 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M408 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M458 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M508 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M558 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M608 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M658 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M708 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M758 99 V117 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M808 117 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M858 99 V99 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<text x="20" y="154" fill="#d6e5f1" font-size="15" font-family="monospace">req</text>
+<text x="114" y="154" fill="#eef6ff" font-size="15" font-family="monospace">0000</text>
+<text x="164" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="214" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="264" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="314" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="364" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="414" y="154" fill="#eef6ff" font-size="15" font-family="monospace">0000</text>
+<text x="464" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="514" y="154" fill="#eef6ff" font-size="15" font-family="monospace">0010</text>
+<text x="564" y="154" fill="#eef6ff" font-size="15" font-family="monospace">0010</text>
+<text x="614" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="664" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="714" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="764" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="814" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="864" y="154" fill="#eef6ff" font-size="15" font-family="monospace">1111</text>
+<text x="20" y="194" fill="#d6e5f1" font-size="15" font-family="monospace">grant</text>
+<text x="114" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0000</text>
+<text x="164" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0001</text>
+<text x="214" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0010</text>
+<text x="264" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0100</text>
+<text x="314" y="194" fill="#83e4cd" font-size="15" font-family="monospace">1000</text>
+<text x="364" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0001</text>
+<text x="414" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0000</text>
+<text x="464" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0010</text>
+<text x="514" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0010</text>
+<text x="564" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0010</text>
+<text x="614" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0010</text>
+<text x="664" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0100</text>
+<text x="714" y="194" fill="#83e4cd" font-size="15" font-family="monospace">1000</text>
+<text x="764" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0000</text>
+<text x="814" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0001</text>
+<text x="864" y="194" fill="#83e4cd" font-size="15" font-family="monospace">0010</text>
+<text x="20" y="234" fill="#d6e5f1" font-size="15" font-family="monospace">ready</text>
+<path d="M108 237 V237 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M158 237 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M208 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M258 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M308 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M358 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M408 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M458 219 V237 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M508 237 V237 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M558 237 V237 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M608 237 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M658 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M708 219 V237 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M758 237 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M808 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<path d="M858 219 V219 h50" stroke="#99c6ec" stroke-width="2" fill="none"/>
+<text x="20" y="282" fill="#83e4cd" font-size="15" font-family="monospace">07–09   Grant 0010 stays locked during backpressure.   10   Port 1 transfers.</text>
+<text x="20" y="308" fill="#ffc1ac" font-size="15" font-family="monospace">13      Reset cancels the pending grant.             14   Port 0 wins.</text>
+</svg>

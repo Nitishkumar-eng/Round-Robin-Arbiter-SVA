@@ -1,0 +1,15 @@
+PASS N=1 cycles=10014 accepted=3393 stalls=3434 idle=3175 last_port=3393
+PASS N=2 cycles=10016 accepted=4268 stalls=4361 idle=1375 last_port=2086
+PASS N=3 cycles=10018 accepted=4602 stalls=4745 idle=659 last_port=1510
+PASS N=4 cycles=10020 accepted=4774 stalls=4914 idle=320 last_port=1185
+PASS N=5 cycles=10022 accepted=4861 stalls=4989 idle=160 last_port=970
+PASS N=8 cycles=10028 accepted=4917 stalls=5075 idle=24 last_port=630
+N=1    Number of cells:                  9
+N=2    Number of cells:                 26
+N=3    Number of cells:                 45
+N=4    Number of cells:                 64
+N=5    Number of cells:                 87
+N=8    Number of cells:                148
+PASS detected a_exclusive
+PASS detected a_hold
+PASS detected a_fair

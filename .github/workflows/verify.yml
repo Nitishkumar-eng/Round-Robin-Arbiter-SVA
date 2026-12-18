@@ -1,0 +1,28 @@
+name: RTL and assertions
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - run: apt-get update && apt-get install -y git make g++ python3-venv yosys
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv /tmp/sim
+          . /tmp/sim/bin/activate
+          pip install verilator==5.48.0
+          make check
+          python3 tb/wave.py
+          diff reports/trace.csv build/trace.csv
+          diff reports/wave.svg build/wave.svg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulation-and-synthesis
+          path: |
+            build/*.log
+            build/*.vcd
+            build/*.csv
+            build/*.svg
