@@ -1,0 +1,142 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+CLASS IN_REG
+Startpoint: req[2] (input port clocked by core)
+Endpoint: _110_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000 v input external delay
+   7.7839    0.0500    0.0000    0.2000 v req[2] (in)
+   8.8223    0.0585    0.0938    0.2938 ^ _060_/ZN (AOI22_X1)
+   1.9651    0.0112    0.0571    0.3509 ^ _079_/ZN (AND3_X1)
+   3.0029    0.0295    0.0326    0.3834 v _082_/ZN (OAI221_X1)
+   9.2049    0.0642    0.0864    0.4698 ^ _083_/ZN (AOI21_X1)
+   3.5194    0.0249    0.0264    0.4962 v _087_/ZN (AOI211_X1)
+   8.0322    0.0511    0.0700    0.5663 ^ _088_/ZN (AOI21_X1)
+   1.3721    0.0196    0.0331    0.5994 v _097_/ZN (OAI221_X1)
+             0.0196    0.0000    0.5994 v _110_/D (DFF_X1)
+                                 0.5994   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                                 1.9500 ^ _110_/CK (DFF_X1)
+                      -0.0447    1.9053   library setup time
+                                 1.9053   data required time
+-------------------------------------------------------------------------------
+                                 1.9053   data required time
+                                -0.5994   data arrival time
+-------------------------------------------------------------------------------
+                                 1.3059   slack (MET)
+
+
+CLASS REG_REG
+Startpoint: _115_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _110_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _115_/CK (DFF_X1)
+   5.5736    0.0098    0.0852    0.0852 v _115_/Q (DFF_X1)
+   8.2377    0.1046    0.1492    0.2344 ^ _069_/ZN (NOR4_X1)
+   3.0029    0.0295    0.0575    0.2919 v _082_/ZN (OAI221_X1)
+   9.2049    0.0642    0.0864    0.3782 ^ _083_/ZN (AOI21_X1)
+   3.5194    0.0249    0.0264    0.4047 v _087_/ZN (AOI211_X1)
+   8.0322    0.0511    0.0700    0.4747 ^ _088_/ZN (AOI21_X1)
+   1.3721    0.0196    0.0331    0.5078 v _097_/ZN (OAI221_X1)
+             0.0196    0.0000    0.5078 v _110_/D (DFF_X1)
+                                 0.5078   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                                 1.9500 ^ _110_/CK (DFF_X1)
+                      -0.0447    1.9053   library setup time
+                                 1.9053   data required time
+-------------------------------------------------------------------------------
+                                 1.9053   data required time
+                                -0.5078   data arrival time
+-------------------------------------------------------------------------------
+                                 1.3975   slack (MET)
+
+
+CLASS IN_OUT
+Startpoint: req[2] (input port clocked by core)
+Endpoint: grant[1] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000 v input external delay
+   7.7839    0.0500    0.0000    0.2000 v req[2] (in)
+   8.8223    0.0585    0.0938    0.2938 ^ _060_/ZN (AOI22_X1)
+   1.9651    0.0112    0.0571    0.3509 ^ _079_/ZN (AND3_X1)
+   3.0029    0.0295    0.0326    0.3834 v _082_/ZN (OAI221_X1)
+   9.2049    0.0642    0.0864    0.4698 ^ _083_/ZN (AOI21_X1)
+             0.0642    0.0000    0.4698 ^ grant[1] (out)
+                                 0.4698   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                      -0.2000    1.7500   output external delay
+                                 1.7500   data required time
+-------------------------------------------------------------------------------
+                                 1.7500   data required time
+                                -0.4698   data arrival time
+-------------------------------------------------------------------------------
+                                 1.2802   slack (MET)
+
+
+CLASS REG_OUT
+Startpoint: _115_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: grant[3] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _115_/CK (DFF_X1)
+   5.5736    0.0098    0.0852    0.0852 v _115_/Q (DFF_X1)
+   8.2377    0.1046    0.1492    0.2344 ^ _069_/ZN (NOR4_X1)
+   1.8625    0.0216    0.0389    0.2733 v _070_/ZN (OAI211_X1)
+   3.9221    0.0424    0.0711    0.3444 ^ _071_/ZN (NOR3_X1)
+   5.7065    0.0213    0.0363    0.3808 v _072_/ZN (OAI21_X1)
+   5.0000    0.0156    0.0277    0.4085 ^ _106_/ZN (INV_X1)
+             0.0156    0.0000    0.4085 ^ grant[3] (out)
+                                 0.4085   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                      -0.2000    1.7500   output external delay
+                                 1.7500   data required time
+-------------------------------------------------------------------------------
+                                 1.7500   data required time
+                                -0.4085   data arrival time
+-------------------------------------------------------------------------------
+                                 1.3415   slack (MET)
+
+

@@ -28,3 +28,17 @@ jobs:
             build/*.vcd
             build/*.csv
             build/*.svg
+  timing:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - run: apt-get update && apt-get install -y git make curl ca-certificates python3 yosys=0.52-2 yosys-abc=0.52-2 opensta
+      - uses: actions/checkout@v4
+      - run: |
+          make timing
+          diff reports/timing/paths.csv build/timing/paths.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mapped-setup-timing
+          path: build/timing/

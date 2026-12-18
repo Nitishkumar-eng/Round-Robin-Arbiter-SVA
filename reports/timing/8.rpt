@@ -1,0 +1,152 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+CLASS IN_REG
+Startpoint: req[7] (input port clocked by core)
+Endpoint: _221_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000 ^ input external delay
+   3.9831    0.0500    0.0000    0.2000 ^ req[7] (in)
+   3.0427    0.0219    0.0346    0.2346 v _127_/ZN (AOI22_X1)
+  15.6438    0.0207    0.0680    0.3026 v _128_/ZN (AND4_X1)
+  10.1673    0.0972    0.1087    0.4113 ^ _129_/ZN (AOI211_X1)
+   5.4534    0.0358    0.0503    0.4616 v _132_/ZN (NAND3_X1)
+   3.9221    0.0636    0.0970    0.5586 ^ _167_/ZN (NOR4_X1)
+   7.0927    0.0281    0.0445    0.6031 v _168_/ZN (OAI21_X1)
+   1.7197    0.0072    0.0487    0.6518 v _169_/ZN (AND4_X1)
+  16.8504    0.0921    0.1073    0.7591 ^ _170_/ZN (AOI21_X1)
+   1.3721    0.0263    0.0293    0.7884 v _179_/ZN (OAI211_X1)
+             0.0263    0.0000    0.7884 v _221_/D (DFF_X1)
+                                 0.7884   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                                 1.9500 ^ _221_/CK (DFF_X1)
+                      -0.0474    1.9026   library setup time
+                                 1.9026   data required time
+-------------------------------------------------------------------------------
+                                 1.9026   data required time
+                                -0.7884   data arrival time
+-------------------------------------------------------------------------------
+                                 1.1142   slack (MET)
+
+
+CLASS REG_REG
+Startpoint: _235_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _221_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _235_/CK (DFF_X1)
+   5.5736    0.0098    0.0852    0.0852 v _235_/Q (DFF_X1)
+   1.9088    0.0444    0.0809    0.1662 ^ _121_/ZN (NOR4_X1)
+   3.6400    0.0172    0.0258    0.1919 v _123_/ZN (NAND2_X1)
+  10.1673    0.0972    0.1335    0.3254 ^ _129_/ZN (AOI211_X1)
+   5.4534    0.0358    0.0503    0.3757 v _132_/ZN (NAND3_X1)
+   3.9221    0.0636    0.0970    0.4727 ^ _167_/ZN (NOR4_X1)
+   7.0927    0.0281    0.0445    0.5172 v _168_/ZN (OAI21_X1)
+   1.7197    0.0072    0.0487    0.5659 v _169_/ZN (AND4_X1)
+  16.8504    0.0921    0.1073    0.6732 ^ _170_/ZN (AOI21_X1)
+   1.3721    0.0263    0.0293    0.7024 v _179_/ZN (OAI211_X1)
+             0.0263    0.0000    0.7024 v _221_/D (DFF_X1)
+                                 0.7024   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                                 1.9500 ^ _221_/CK (DFF_X1)
+                      -0.0474    1.9026   library setup time
+                                 1.9026   data required time
+-------------------------------------------------------------------------------
+                                 1.9026   data required time
+                                -0.7024   data arrival time
+-------------------------------------------------------------------------------
+                                 1.2001   slack (MET)
+
+
+CLASS IN_OUT
+Startpoint: req[7] (input port clocked by core)
+Endpoint: grant[7] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000 ^ input external delay
+   3.9831    0.0500    0.0000    0.2000 ^ req[7] (in)
+   3.0427    0.0219    0.0346    0.2346 v _127_/ZN (AOI22_X1)
+  15.6438    0.0207    0.0680    0.3026 v _128_/ZN (AND4_X1)
+  10.1673    0.0972    0.1087    0.4113 ^ _129_/ZN (AOI211_X1)
+   5.4534    0.0358    0.0503    0.4616 v _132_/ZN (NAND3_X1)
+   3.9221    0.0636    0.0970    0.5586 ^ _167_/ZN (NOR4_X1)
+   7.0927    0.0281    0.0445    0.6031 v _168_/ZN (OAI21_X1)
+   5.0000    0.0171    0.0308    0.6339 ^ _218_/ZN (INV_X1)
+             0.0171    0.0000    0.6339 ^ grant[7] (out)
+                                 0.6339   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                      -0.2000    1.7500   output external delay
+                                 1.7500   data required time
+-------------------------------------------------------------------------------
+                                 1.7500   data required time
+                                -0.6339   data arrival time
+-------------------------------------------------------------------------------
+                                 1.1161   slack (MET)
+
+
+CLASS REG_OUT
+Startpoint: _235_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: grant[7] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _235_/CK (DFF_X1)
+   5.5736    0.0098    0.0852    0.0852 v _235_/Q (DFF_X1)
+   1.9088    0.0444    0.0809    0.1662 ^ _121_/ZN (NOR4_X1)
+   3.6400    0.0172    0.0258    0.1919 v _123_/ZN (NAND2_X1)
+  10.1673    0.0972    0.1335    0.3254 ^ _129_/ZN (AOI211_X1)
+   5.4534    0.0358    0.0503    0.3757 v _132_/ZN (NAND3_X1)
+   3.9221    0.0636    0.0970    0.4727 ^ _167_/ZN (NOR4_X1)
+   7.0927    0.0281    0.0445    0.5172 v _168_/ZN (OAI21_X1)
+   5.0000    0.0171    0.0308    0.5480 ^ _218_/ZN (INV_X1)
+             0.0171    0.0000    0.5480 ^ grant[7] (out)
+                                 0.5480   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                      -0.2000    1.7500   output external delay
+                                 1.7500   data required time
+-------------------------------------------------------------------------------
+                                 1.7500   data required time
+                                -0.5480   data arrival time
+-------------------------------------------------------------------------------
+                                 1.2020   slack (MET)
+
+

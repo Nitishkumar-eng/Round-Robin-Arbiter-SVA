@@ -44,3 +44,7 @@ negative:
 .PHONY: formal
 formal:
 	@bash formal/prove.sh $(PORTS)
+
+.PHONY: timing
+timing:
+	@bash timing/sweep.sh

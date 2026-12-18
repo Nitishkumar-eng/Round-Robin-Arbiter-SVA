@@ -6,7 +6,7 @@
 
 When several clients share a bus, who gets the next transfer? This arbiter starts after the last client served, skips inactive ports and wraps around. If the receiver stalls, the winner keeps its grant until the transfer completes or reset cancels it.
 
-[Architecture](#architecture) · [RTL](rtl/rr_arbiter.sv) · [Assertions](tb/rr_sva.sv) · [Scoreboard](tb/tb.sv) · [Formal proofs](#formal-verification) · [Recorded results](reports/results.txt) · [Run locally](#run-locally)
+[Architecture](#architecture) · [RTL](rtl/rr_arbiter.sv) · [Assertions](tb/rr_sva.sv) · [Scoreboard](tb/tb.sv) · [Formal proofs](#formal-verification) · [Recorded results](reports/results.txt) · [Timing](timing/README.md) · [Run locally](#run-locally)
 
 ## Architecture
 
@@ -118,6 +118,14 @@ Use Yosys and yosys-abc 0.52 (Debian trixie packages 0.52-2). Inspect `build/for
 | 8 | 50,140 | 24,973 | 24,996 | 148 |
 
 Each row sums five runs for one port count. Each run includes directed cases and 10,000 pseudorandom cycles with periodic resets. The 30 runs use xorshift32 with seeds `51f15ead`, `1badb002`, `deadbeef`, `9e3779b9`, `c001d00d`. The first seed reproduces the original regression. Synthesis and the three checker fault tests run separately from the seed sweep. Verilator checks these sampled traces in simulation. Yosys 0.52 uses `synth -noabc` on the arbiter alone. Generic cell counts exclude the checker and do not estimate physical area or timing.
+
+## Timing and critical paths
+
+At a **2 ns clock target** in Nangate45 typical, 32 ports meet setup timing with 453 ps of margin. At 64 ports the grant output still meets timing, but the request-to-mask update misses by 65 ps. At 128 ports even the internal mask feedback path misses by 360 ps.
+
+[Critical paths and area for 4–128 ports](timing/README.md) · [OpenSTA reports](reports/timing/) · [Machine-readable results](reports/timing/paths.csv)
+
+Run `make timing` separately for the mapped pre-layout sweep. The simulation and formal configurations above are unchanged.
 
 ## Run locally
 

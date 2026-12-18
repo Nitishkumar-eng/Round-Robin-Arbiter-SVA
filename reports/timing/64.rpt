@@ -1,0 +1,208 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+CLASS IN_REG
+Startpoint: req[59] (input port clocked by core)
+Endpoint: _1848_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000 v input external delay
+   3.8012    0.0500    0.0000    0.2000 v req[59] (in)
+   1.9478    0.0284    0.0578    0.2578 ^ _0973_/ZN (AOI22_X1)
+   3.1460    0.0221    0.0393    0.2972 v _0975_/ZN (NAND4_X1)
+  11.9873    0.0295    0.1469    0.4440 v _0981_/ZN (OR4_X1)
+  14.0081    0.0725    0.0990    0.5430 ^ _0982_/ZN (NOR2_X1)
+   6.4844    0.0342    0.0535    0.5965 v _1002_/ZN (AOI221_X1)
+   1.9739    0.0169    0.0318    0.6284 ^ _1278_/ZN (NAND4_X1)
+   1.8120    0.0071    0.0158    0.6442 v _1279_/ZN (NAND2_X1)
+   6.1622    0.0189    0.0266    0.6708 ^ _1280_/ZN (NAND2_X1)
+   8.1126    0.0136    0.0217    0.6925 v _1281_/ZN (INV_X1)
+   3.2687    0.0574    0.0971    0.7896 ^ _1282_/ZN (NOR4_X1)
+   1.2026    0.0196    0.0368    0.8264 v _1292_/ZN (NAND4_X1)
+   7.1011    0.0241    0.1353    0.9617 v _1293_/ZN (OR4_X1)
+   7.6635    0.0248    0.1340    1.0956 v _1300_/ZN (OR4_X1)
+   9.6441    0.0827    0.1133    1.2089 ^ _1304_/ZN (NOR3_X1)
+   4.6954    0.0317    0.0553    1.2642 v _1317_/ZN (NAND4_X1)
+   5.4182    0.0778    0.0949    1.3591 ^ _1386_/ZN (NOR4_X1)
+   9.1762    0.0426    0.0681    1.4272 v _1387_/ZN (NAND4_X1)
+   8.2483    0.1047    0.1594    1.5866 ^ _1629_/ZN (NOR4_X1)
+   9.8391    0.0465    0.0730    1.6596 v _1648_/ZN (NAND4_X1)
+   6.0425    0.0838    0.1367    1.7964 ^ _1666_/ZN (NOR4_X1)
+   7.6707    0.0391    0.0625    1.8589 v _1676_/ZN (NAND4_X1)
+   1.8816    0.0441    0.0901    1.9490 ^ _1690_/ZN (NOR4_X1)
+   1.3721    0.0152    0.0232    1.9722 v _1691_/ZN (OAI21_X1)
+             0.0152    0.0000    1.9722 v _1848_/D (DFF_X1)
+                                 1.9722   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                                 1.9500 ^ _1848_/CK (DFF_X1)
+                      -0.0429    1.9071   library setup time
+                                 1.9071   data required time
+-------------------------------------------------------------------------------
+                                 1.9071   data required time
+                                -1.9722   data arrival time
+-------------------------------------------------------------------------------
+                                -0.0651   slack (VIOLATED)
+
+
+CLASS REG_REG
+Startpoint: _1791_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _1848_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _1791_/CK (DFF_X1)
+   6.9990    0.0113    0.0873    0.0873 v _1791_/Q (DFF_X1)
+   1.9697    0.0285    0.0480    0.1354 ^ _0974_/ZN (AOI22_X1)
+   3.1460    0.0221    0.0388    0.1742 v _0975_/ZN (NAND4_X1)
+  11.9873    0.0295    0.1469    0.3210 v _0981_/ZN (OR4_X1)
+  14.0081    0.0725    0.0990    0.4200 ^ _0982_/ZN (NOR2_X1)
+   6.4844    0.0342    0.0535    0.4735 v _1002_/ZN (AOI221_X1)
+   1.9739    0.0169    0.0318    0.5053 ^ _1278_/ZN (NAND4_X1)
+   1.8120    0.0071    0.0158    0.5212 v _1279_/ZN (NAND2_X1)
+   6.1622    0.0189    0.0266    0.5478 ^ _1280_/ZN (NAND2_X1)
+   8.1126    0.0136    0.0217    0.5695 v _1281_/ZN (INV_X1)
+   3.2687    0.0574    0.0971    0.6666 ^ _1282_/ZN (NOR4_X1)
+   1.2026    0.0196    0.0368    0.7034 v _1292_/ZN (NAND4_X1)
+   7.1011    0.0241    0.1353    0.8386 v _1293_/ZN (OR4_X1)
+   7.6635    0.0248    0.1340    0.9726 v _1300_/ZN (OR4_X1)
+   9.6441    0.0827    0.1133    1.0859 ^ _1304_/ZN (NOR3_X1)
+   4.6954    0.0317    0.0553    1.1412 v _1317_/ZN (NAND4_X1)
+   5.4182    0.0778    0.0949    1.2361 ^ _1386_/ZN (NOR4_X1)
+   9.1762    0.0426    0.0681    1.3042 v _1387_/ZN (NAND4_X1)
+   8.2483    0.1047    0.1594    1.4636 ^ _1629_/ZN (NOR4_X1)
+   9.8391    0.0465    0.0730    1.5366 v _1648_/ZN (NAND4_X1)
+   6.0425    0.0838    0.1367    1.6734 ^ _1666_/ZN (NOR4_X1)
+   7.6707    0.0391    0.0625    1.7359 v _1676_/ZN (NAND4_X1)
+   1.8816    0.0441    0.0901    1.8260 ^ _1690_/ZN (NOR4_X1)
+   1.3721    0.0152    0.0232    1.8491 v _1691_/ZN (OAI21_X1)
+             0.0152    0.0000    1.8491 v _1848_/D (DFF_X1)
+                                 1.8491   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                                 1.9500 ^ _1848_/CK (DFF_X1)
+                      -0.0429    1.9071   library setup time
+                                 1.9071   data required time
+-------------------------------------------------------------------------------
+                                 1.9071   data required time
+                                -1.8491   data arrival time
+-------------------------------------------------------------------------------
+                                 0.0580   slack (MET)
+
+
+CLASS IN_OUT
+Startpoint: req[24] (input port clocked by core)
+Endpoint: grant[63] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+                       0.2000    0.2000 ^ input external delay
+   3.9536    0.0500    0.0000    0.2000 ^ req[24] (in)
+   1.7974    0.0204    0.0306    0.2306 v _0953_/ZN (AOI22_X1)
+   3.2190    0.0181    0.0327    0.2632 ^ _0954_/ZN (NAND4_X1)
+  12.6566    0.0322    0.0590    0.3222 ^ _0980_/ZN (OR4_X1)
+  13.2793    0.0197    0.0326    0.3548 v _0982_/ZN (NOR2_X1)
+  18.7580    0.0223    0.0563    0.4111 v _0983_/Z (BUF_X1)
+  17.6472    0.0212    0.0562    0.4672 v _0984_/Z (BUF_X1)
+   3.8192    0.0285    0.0427    0.5100 ^ _1023_/ZN (OAI21_X1)
+   3.0409    0.0235    0.0352    0.5452 v _1027_/ZN (NAND4_X1)
+   3.2611    0.0573    0.0858    0.6310 ^ _1033_/ZN (NOR4_X1)
+   3.4428    0.0246    0.0458    0.6768 v _1035_/ZN (NAND4_X1)
+  12.9915    0.1497    0.1726    0.8493 ^ _1050_/ZN (NOR4_X1)
+   4.6090    0.0431    0.0510    0.9004 v _1061_/ZN (NAND3_X1)
+   3.9843    0.0642    0.0851    0.9854 ^ _1087_/ZN (NOR4_X1)
+   6.4987    0.0276    0.0498    1.0353 v _1089_/ZN (NAND3_X1)
+   3.7225    0.0152    0.0785    1.1137 v _1097_/ZN (OR3_X1)
+   4.5530    0.0287    0.0453    1.1591 ^ _1098_/ZN (NOR2_X1)
+   3.9361    0.0148    0.0542    1.2132 ^ _1101_/ZN (AND3_X1)
+   1.8120    0.0119    0.0198    1.2330 v _1129_/ZN (NAND3_X1)
+   3.9349    0.0140    0.0237    1.2567 ^ _1130_/ZN (NAND2_X1)
+   5.7065    0.0211    0.0236    1.2803 v _1131_/ZN (NAND2_X1)
+   6.6621    0.0199    0.0327    1.3130 ^ _1419_/ZN (INV_X1)
+             0.0199    0.0000    1.3130 ^ grant[63] (out)
+                                 1.3130   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                      -0.2000    1.7500   output external delay
+                                 1.7500   data required time
+-------------------------------------------------------------------------------
+                                 1.7500   data required time
+                                -1.3130   data arrival time
+-------------------------------------------------------------------------------
+                                 0.4370   slack (MET)
+
+
+CLASS REG_OUT
+Startpoint: _1821_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: grant[63] (output port clocked by core)
+Path Group: core
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+             0.0000    0.0000    0.0000   clock core (rise edge)
+                       0.0000    0.0000   clock network delay (ideal)
+             0.0000    0.0000    0.0000 ^ _1821_/CK (DFF_X1)
+   8.0322    0.0213    0.0986    0.0986 ^ _1821_/Q (DFF_X1)
+   1.7974    0.0204    0.0236    0.1222 v _0948_/ZN (AOI22_X1)
+   3.2586    0.0182    0.0328    0.1550 ^ _0949_/ZN (NAND4_X1)
+  12.6566    0.0322    0.0585    0.2135 ^ _0980_/ZN (OR4_X1)
+  13.2793    0.0197    0.0326    0.2461 v _0982_/ZN (NOR2_X1)
+  18.7580    0.0223    0.0563    0.3024 v _0983_/Z (BUF_X1)
+  17.6472    0.0212    0.0562    0.3586 v _0984_/Z (BUF_X1)
+   3.8192    0.0285    0.0427    0.4013 ^ _1023_/ZN (OAI21_X1)
+   3.0409    0.0235    0.0352    0.4365 v _1027_/ZN (NAND4_X1)
+   3.2611    0.0573    0.0858    0.5223 ^ _1033_/ZN (NOR4_X1)
+   3.4428    0.0246    0.0458    0.5681 v _1035_/ZN (NAND4_X1)
+  12.9915    0.1497    0.1726    0.7407 ^ _1050_/ZN (NOR4_X1)
+   4.6090    0.0431    0.0510    0.7917 v _1061_/ZN (NAND3_X1)
+   3.9843    0.0642    0.0851    0.8767 ^ _1087_/ZN (NOR4_X1)
+   6.4987    0.0276    0.0498    0.9266 v _1089_/ZN (NAND3_X1)
+   3.7225    0.0152    0.0785    1.0051 v _1097_/ZN (OR3_X1)
+   4.5530    0.0287    0.0453    1.0504 ^ _1098_/ZN (NOR2_X1)
+   3.9361    0.0148    0.0542    1.1045 ^ _1101_/ZN (AND3_X1)
+   1.8120    0.0119    0.0198    1.1243 v _1129_/ZN (NAND3_X1)
+   3.9349    0.0140    0.0237    1.1480 ^ _1130_/ZN (NAND2_X1)
+   5.7065    0.0211    0.0236    1.1716 v _1131_/ZN (NAND2_X1)
+   6.6621    0.0199    0.0327    1.2043 ^ _1419_/ZN (INV_X1)
+             0.0199    0.0000    1.2043 ^ grant[63] (out)
+                                 1.2043   data arrival time
+
+             0.0000    2.0000    2.0000   clock core (rise edge)
+                       0.0000    2.0000   clock network delay (ideal)
+                      -0.0500    1.9500   clock uncertainty
+                       0.0000    1.9500   clock reconvergence pessimism
+                      -0.2000    1.7500   output external delay
+                                 1.7500   data required time
+-------------------------------------------------------------------------------
+                                 1.7500   data required time
+                                -1.2043   data arrival time
+-------------------------------------------------------------------------------
+                                 0.5457   slack (MET)
+
+
