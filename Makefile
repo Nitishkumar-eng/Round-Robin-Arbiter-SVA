@@ -2,7 +2,7 @@ VERILATOR ?= python3 -m verilator
 PORTS ?= 1 2 3 4 5 8
 SEEDS ?= 51f15ead 1badb002 deadbeef 9e3779b9 c001d00d
 .PHONY: check test synth clean
-check: test synth negative
+check: test synth negative formal
 
 test:
 	@python3 -c 'import re,sys; s=sys.argv[1:]; sys.exit(0 if s and len(s)==len(set(s)) and all(re.fullmatch("[0-9a-f]{8}",x) and int(x,16) for x in s) else "SEEDS requires distinct nonzero 8-digit lowercase hex values")' $(SEEDS)
@@ -40,3 +40,7 @@ negative:
 	  if build/bad/Vnegative +$$p >build/$$p.log 2>&1; then echo "Missed $$p"; exit 1; fi; \
 	  grep -q "a_$$p" build/$$p.log || { cat build/$$p.log; exit 1; }; echo "PASS detected a_$$p"; \
 	done
+
+.PHONY: formal
+formal:
+	@bash formal/prove.sh $(PORTS)

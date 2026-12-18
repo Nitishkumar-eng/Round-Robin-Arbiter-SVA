@@ -6,7 +6,7 @@
 
 When several clients share a bus, who gets the next transfer? This arbiter starts after the last client served, skips inactive ports and wraps around. If the receiver stalls, the winner keeps its grant until the transfer completes or reset cancels it.
 
-[Architecture](#architecture) · [RTL](rtl/rr_arbiter.sv) · [Assertions](tb/rr_sva.sv) · [Scoreboard](tb/tb.sv) · [Recorded results](reports/results.txt) · [Run locally](#run-locally)
+[Architecture](#architecture) · [RTL](rtl/rr_arbiter.sv) · [Assertions](tb/rr_sva.sv) · [Scoreboard](tb/tb.sv) · [Formal proofs](#formal-verification) · [Recorded results](reports/results.txt) · [Run locally](#run-locally)
 
 ## Architecture
 
@@ -84,6 +84,28 @@ The checker counts competing transfers separately for each requester. Eight name
 
 [Negative tests](tb/negative.sv) drive the checker directly. A two-hot grant must trip `a_exclusive`, a changed winner under stall must trip `a_hold`, and repeated selection of port 0 over port 2 must trip `a_fair`. Each test requires the expected assertion name in the failure log.
 
+## Formal verification
+
+**12 safety proofs passed across 1, 2, 3, 4, 5 and 8 ports.** The [formal harness](formal/arbiter_formal.sv) instantiates the same RTL used in simulation. Each property is checked independently for every reachable state after one initial reset. Requests, receiver readiness and subsequent resets are unconstrained. Each transition models one rising clock edge.
+
+| Property | Failure condition |
+| --- | --- |
+| Mutual exclusion | Clearing the lowest set grant bit leaves another bit set. An idle grant is legal. |
+| Bounded fairness | A client has waited through N − 1 competing transfers, still requests service and fails to win on the next ready cycle. |
+
+Each client has a saturating bypass counter. It clears on reset, withdrawal or service and advances only on an accepted competing grant. Stalls preserve the count. This proves a bound on service opportunities, with no assumption that the receiver will eventually become ready.
+
+The [proof script](formal/prove.sh) uses Yosys temporal induction for the single-port case and ABC property-directed reachability (PDR) for larger configurations. Both methods prove safety over **arbitrarily long executions** for the listed sizes. The number of bypasses is bounded, not the proof depth.
+
+A separate SAT check reaches the exact limit for each size. With all requests asserted and ready high, the last port waits through N − 1 transfers and wins on transfer N. These input restrictions apply only to the witness. [Proof and witness results](reports/formal.txt)
+
+```bash
+make formal                  # All six sizes, no simulator required
+make formal PORTS=4          # One size
+```
+
+Use Yosys and yosys-abc 0.52 (Debian trixie packages 0.52-2). Inspect `build/formal-4-fair.log` for the proof and `build/formal-4-cover.vcd` for the sampled steps. The full `make check` target includes these checks in CI.
+
 ## Results
 
 | Ports | Checked cycles | Accepted | Stalled | Generic cells |
@@ -95,7 +117,7 @@ The checker counts competing transfers separately for each requester. Eight name
 | 5 | 50,110 | 24,628 | 24,637 | 87 |
 | 8 | 50,140 | 24,973 | 24,996 | 148 |
 
-Each row sums five runs for one port count. Each run includes directed cases and 10,000 pseudorandom cycles with periodic resets. The 30 runs use xorshift32 with seeds `51f15ead`, `1badb002`, `deadbeef`, `9e3779b9`, `c001d00d`. The first seed reproduces the original regression. Synthesis and the three checker fault tests run separately from the seed sweep. Verilator checks these sampled traces in simulation. No exhaustive formal proof is claimed. Yosys 0.52 uses `synth -noabc` on the arbiter alone. Generic cell counts exclude the checker and do not estimate physical area or timing.
+Each row sums five runs for one port count. Each run includes directed cases and 10,000 pseudorandom cycles with periodic resets. The 30 runs use xorshift32 with seeds `51f15ead`, `1badb002`, `deadbeef`, `9e3779b9`, `c001d00d`. The first seed reproduces the original regression. Synthesis and the three checker fault tests run separately from the seed sweep. Verilator checks these sampled traces in simulation. Yosys 0.52 uses `synth -noabc` on the arbiter alone. Generic cell counts exclude the checker and do not estimate physical area or timing.
 
 ## Run locally
 
