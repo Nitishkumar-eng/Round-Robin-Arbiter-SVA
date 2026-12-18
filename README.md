@@ -76,6 +76,16 @@ Bit 0 is the rightmost bit. Cycle 6 shows that an idle cycle preserves priority.
 
 The RTL uses an N-bit priority mask and an N-bit register for a stalled winner. A priority encoder isolates the lowest requested bit above the previous winner, falling back to the full request vector on wrap. Idle cycles preserve priority. The design accepts any positive N, with four ports by default.
 
+### Port count validation
+
+`N` is a positive signed integer. The RTL rejects zero and negative widths at simulation startup. Single-port and non-power-of-two arbiters are valid.
+
+Supply `PORTS` as a nonempty, space-separated list of positive decimal integers without leading zeros. The random testbench accepts **1–31** ports because bit 31 of its 32-bit generator drives `ready`. This restriction does not apply to synthesis, formal verification or the fixed timing sweep.
+
+- `make test PORTS="1 3 31"` exercises valid simulation widths.
+- `make synth PORTS="32 64"` maps wider configurations to generic cells.
+- `make parameters` tests invalid inputs and the RTL guard. It also runs under `make check`.
+
 ## What fairness means
 
 A continuously requesting client can be bypassed by at most **N − 1 accepted transfers** between resets. A receiver can stall indefinitely, so this gives no fixed latency bound in clocks. With four continuously active clients and ready high, the sequence repeats 0, 1, 2, 3.

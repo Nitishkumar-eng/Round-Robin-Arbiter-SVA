@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+bash scripts/ports.sh rtl "$@"
 n=$1
 dir=build/timing/$n
 mkdir -p "$dir"

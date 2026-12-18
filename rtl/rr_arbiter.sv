@@ -23,4 +23,8 @@ module rr_arbiter #(parameter int N = 4) (
                 mask <= ~(grant | (grant - 1'b1));
         end
     end
+    // A zero-width packed vector would silently become [-1:0].
+    if (N < 1) begin : invalid_port_count
+        initial $fatal(1, "rr_arbiter: N must be positive, got %0d", N);
+    end
 endmodule

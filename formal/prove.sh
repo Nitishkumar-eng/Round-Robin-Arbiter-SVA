@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-(( $# > 0 )) || exit 2
+bash scripts/ports.sh rtl "$@"
 mkdir -p build
 for n in "$@"; do
-    [[ $n =~ ^[1-9][0-9]*$ ]] || exit 2
     prefix="build/formal-$n"
     read_design="read_verilog -formal -sv rtl/rr_arbiter.sv formal/arbiter_formal.sv"
     for mode in exclusive fair; do

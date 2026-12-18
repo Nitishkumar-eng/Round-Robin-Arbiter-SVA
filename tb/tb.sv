@@ -1,6 +1,10 @@
 module tb #(parameter int N=4);
     bit clk, rst_n, ready;
     logic [N-1:0] req, grant;
+    // xorshift32 reserves bit 31 for ready.
+    if (N < 1 || N > 31) begin : invalid_stimulus_width
+        initial $fatal(1, "tb: N must be in 1..31, got %0d", N);
+    end
     rr_arbiter #(.N(N)) dut(.*);
     rr_sva #(.N(N)) checks(.*);
     always #5 clk = !clk;

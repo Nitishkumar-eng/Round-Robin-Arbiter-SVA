@@ -1,14 +1,23 @@
 VERILATOR ?= python3 -m verilator
 PORTS ?= 1 2 3 4 5 8
 SEEDS ?= 51f15ead 1badb002 deadbeef 9e3779b9 c001d00d
-.PHONY: check test synth clean
-check: test synth negative formal
+.DEFAULT_GOAL := check
+export PORTS
+.PHONY: check test synth clean validate-ports parameters
+validate-ports:
+	@set -f; bash scripts/ports.sh rtl $$PORTS
+
+parameters:
+	@bash tb/parameters.sh
+
+check: test synth negative formal parameters
 
 test:
+	@set -f; bash scripts/ports.sh sim $$PORTS
 	@python3 -c 'import re,sys; s=sys.argv[1:]; sys.exit(0 if s and len(s)==len(set(s)) and all(re.fullmatch("[0-9a-f]{8}",x) and int(x,16) for x in s) else "SEEDS requires distinct nonzero 8-digit lowercase hex values")' $(SEEDS)
 	@mkdir -p build
 	@: >build/runs.log
-	@set -e; for n in $(PORTS); do \
+	@set -e; for n in $$PORTS; do \
 	  $(VERILATOR) --binary --assert --trace -j 3 -GN=$$n --top tb \
 	    --Mdir build/n$$n rtl/rr_arbiter.sv tb/rr_sva.sv tb/tb.sv >build/compile$$n.log; \
 	  trace=+trace; \
@@ -22,9 +31,9 @@ test:
 	  done; \
 	done
 
-synth:
+synth: validate-ports
 	@mkdir -p build
-	@set -e; for n in $(PORTS); do \
+	@set -e; for n in $$PORTS; do \
 	  yosys -ql build/synth$$n.log -p "read_verilog -sv rtl/rr_arbiter.sv; chparam -set N $$n rr_arbiter; synth -noabc -top rr_arbiter; check -assert; stat"; \
 	  echo "N=$$n $$(grep 'Number of cells:' build/synth$$n.log | tail -1)"; \
 	done
@@ -43,7 +52,7 @@ negative:
 
 .PHONY: formal
 formal:
-	@bash formal/prove.sh $(PORTS)
+	@set -f; bash formal/prove.sh $$PORTS
 
 .PHONY: timing
 timing:
