@@ -1,14 +1,25 @@
 VERILATOR ?= python3 -m verilator
 PORTS ?= 1 2 3 4 5 8
+SEEDS ?= 51f15ead 1badb002 deadbeef 9e3779b9 c001d00d
 .PHONY: check test synth clean
 check: test synth negative
 
 test:
+	@python3 -c 'import re,sys; s=sys.argv[1:]; sys.exit(0 if s and len(s)==len(set(s)) and all(re.fullmatch("[0-9a-f]{8}",x) and int(x,16) for x in s) else "SEEDS requires distinct nonzero 8-digit lowercase hex values")' $(SEEDS)
 	@mkdir -p build
+	@: >build/runs.log
 	@set -e; for n in $(PORTS); do \
 	  $(VERILATOR) --binary --assert --trace -j 3 -GN=$$n --top tb \
 	    --Mdir build/n$$n rtl/rr_arbiter.sv tb/rr_sva.sv tb/tb.sv >build/compile$$n.log; \
-	  build/n$$n/Vtb +trace >build/test$$n.log; grep '^PASS' build/test$$n.log; \
+	  trace=+trace; \
+	  for seed in $(SEEDS); do \
+	    log=build/test$$n-$$seed.log; \
+	    echo "Running N=$$n seed=$$seed"; \
+	    build/n$$n/Vtb +seed=$$seed $$trace >$$log 2>&1 || { cat $$log; exit 1; }; \
+	    grep "^PASS N=$$n seed=$$seed " $$log >>build/runs.log; \
+	    tail -1 build/runs.log; \
+	    trace=; \
+	  done; \
 	done
 
 synth:

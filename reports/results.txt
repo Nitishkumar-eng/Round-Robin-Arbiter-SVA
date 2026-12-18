@@ -1,9 +1,33 @@
-PASS N=1 cycles=10014 accepted=3393 stalls=3434 idle=3175 last_port=3393
-PASS N=2 cycles=10016 accepted=4268 stalls=4361 idle=1375 last_port=2086
-PASS N=3 cycles=10018 accepted=4602 stalls=4745 idle=659 last_port=1510
-PASS N=4 cycles=10020 accepted=4774 stalls=4914 idle=320 last_port=1185
-PASS N=5 cycles=10022 accepted=4861 stalls=4989 idle=160 last_port=970
-PASS N=8 cycles=10028 accepted=4917 stalls=5075 idle=24 last_port=630
+PASS N=1 seed=51f15ead cycles=10014 accepted=3393 stalls=3434 idle=3175 last_port=3393
+PASS N=1 seed=1badb002 cycles=10014 accepted=3380 stalls=3340 idle=3282 last_port=3380
+PASS N=1 seed=deadbeef cycles=10014 accepted=3309 stalls=3425 idle=3268 last_port=3309
+PASS N=1 seed=9e3779b9 cycles=10014 accepted=3391 stalls=3197 idle=3414 last_port=3391
+PASS N=1 seed=c001d00d cycles=10014 accepted=3337 stalls=3313 idle=3352 last_port=3337
+PASS N=2 seed=51f15ead cycles=10016 accepted=4268 stalls=4361 idle=1375 last_port=2086
+PASS N=2 seed=1badb002 cycles=10016 accepted=4311 stalls=4268 idle=1425 last_port=2089
+PASS N=2 seed=deadbeef cycles=10016 accepted=4232 stalls=4364 idle=1408 last_port=2094
+PASS N=2 seed=9e3779b9 cycles=10016 accepted=4376 stalls=4173 idle=1455 last_port=2159
+PASS N=2 seed=c001d00d cycles=10016 accepted=4314 stalls=4257 idle=1433 last_port=2179
+PASS N=3 seed=51f15ead cycles=10018 accepted=4602 stalls=4745 idle=659 last_port=1510
+PASS N=3 seed=1badb002 cycles=10018 accepted=4697 stalls=4655 idle=654 last_port=1586
+PASS N=3 seed=deadbeef cycles=10018 accepted=4590 stalls=4758 idle=658 last_port=1499
+PASS N=3 seed=9e3779b9 cycles=10018 accepted=4769 stalls=4540 idle=697 last_port=1605
+PASS N=3 seed=c001d00d cycles=10018 accepted=4681 stalls=4673 idle=652 last_port=1544
+PASS N=4 seed=51f15ead cycles=10020 accepted=4774 stalls=4914 idle=320 last_port=1185
+PASS N=4 seed=1badb002 cycles=10020 accepted=4890 stalls=4815 idle=303 last_port=1252
+PASS N=4 seed=deadbeef cycles=10020 accepted=4765 stalls=4926 idle=317 last_port=1212
+PASS N=4 seed=9e3779b9 cycles=10020 accepted=4969 stalls=4723 idle=316 last_port=1261
+PASS N=4 seed=c001d00d cycles=10020 accepted=4835 stalls=4863 idle=310 last_port=1170
+PASS N=5 seed=51f15ead cycles=10022 accepted=4861 stalls=4989 idle=160 last_port=970
+PASS N=5 seed=1badb002 cycles=10022 accepted=4970 stalls=4903 idle=137 last_port=993
+PASS N=5 seed=deadbeef cycles=10022 accepted=4850 stalls=5002 idle=158 last_port=975
+PASS N=5 seed=9e3779b9 cycles=10022 accepted=5035 stalls=4808 idle=167 last_port=989
+PASS N=5 seed=c001d00d cycles=10022 accepted=4912 stalls=4935 idle=163 last_port=965
+PASS N=8 seed=51f15ead cycles=10028 accepted=4917 stalls=5075 idle=24 last_port=630
+PASS N=8 seed=1badb002 cycles=10028 accepted=5028 stalls=4961 idle=27 last_port=617
+PASS N=8 seed=deadbeef cycles=10028 accepted=4937 stalls=5059 idle=20 last_port=608
+PASS N=8 seed=9e3779b9 cycles=10028 accepted=5103 stalls=4892 idle=21 last_port=604
+PASS N=8 seed=c001d00d cycles=10028 accepted=4988 stalls=5009 idle=19 last_port=600
 N=1    Number of cells:                  9
 N=2    Number of cells:                 26
 N=3    Number of cells:                 45

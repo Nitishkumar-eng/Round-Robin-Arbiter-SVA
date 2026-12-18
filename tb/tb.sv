@@ -8,6 +8,7 @@ module tb #(parameter int N=4);
     int first, accepted, stalls, idle, wraps, cycles;
     logic [N-1:0] lock, seen;
     integer fd;
+    logic [31:0] seed;
     // Independent circular search with an integer cursor.
     task automatic step(input bit reset, input logic [N-1:0] requests, input bit take);
         logic [N-1:0] expected;
@@ -28,7 +29,7 @@ module tb #(parameter int N=4);
             $fdisplay(fd,"%0d,%b,%b,%b,%b",cycles,rst_n,req,grant,ready);
         cycles++;
         if (grant !== expected)
-            $fatal(1,"N=%0d cycle=%0d expected=%b got=%b",N,cycles,expected,grant);
+            $fatal(1,"N=%0d seed=%08x cycle=%0d expected=%b got=%b",N,seed,cycles,expected,grant);
         lock = '0;
         if (reset) first = 0;
         else if (winner < 0) idle++;
@@ -51,7 +52,11 @@ module tb #(parameter int N=4);
         cycles = 0;
         first = 0;
         req = '0;
-        rng = 32'h51f15ead;
+        if (!$value$plusargs("seed=%h", seed))
+            seed = 32'h51f15ead;
+        if (seed == 0) $fatal(1, "xorshift32 requires a nonzero seed");
+        rng = seed;
+        $display("RUN N=%0d seed=%08x", N, seed);
         lock = '0;
         seen = '0;
         if (N==4) begin
@@ -83,8 +88,8 @@ module tb #(parameter int N=4);
         @(negedge clk);
         if (!(&seen) || wraps==0 || idle==0 || stalls==0) $fatal(1,"coverage missing");
         if (N==4) $fclose(fd);
-        $display("PASS N=%0d cycles=%0d accepted=%0d stalls=%0d idle=%0d last_port=%0d",
-                 N,cycles,accepted,stalls,idle,wraps);
+        $display("PASS N=%0d seed=%08x cycles=%0d accepted=%0d stalls=%0d idle=%0d last_port=%0d",
+                 N,seed,cycles,accepted,stalls,idle,wraps);
         $finish;
     end
 endmodule

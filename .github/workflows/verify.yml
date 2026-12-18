@@ -14,6 +14,8 @@ jobs:
           . /tmp/sim/bin/activate
           pip install verilator==5.48.0
           make check
+          grep '^PASS N=' reports/results.txt > build/expected.log
+          diff build/expected.log build/runs.log
           python3 tb/wave.py
           diff reports/trace.csv build/trace.csv
           diff reports/wave.svg build/wave.svg
