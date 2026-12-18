@@ -43,6 +43,14 @@ module tb #(parameter int N=4);
 
     initial begin
         logic [31:0] rng;
+        // Accumulate statistics across all reset scenarios in this run.
+        accepted = 0;
+        stalls = 0;
+        idle = 0;
+        wraps = 0;
+        cycles = 0;
+        first = 0;
+        req = '0;
         rng = 32'h51f15ead;
         lock = '0;
         seen = '0;
