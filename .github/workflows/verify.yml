@@ -7,15 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:trixie
     steps:
-      - run: apt-get update && apt-get install -y git make g++ python3-venv yosys
+      - run: apt-get update && apt-get install -y git make g++ python3-venv yosys=0.52-2 yosys-abc=0.52-2
       - uses: actions/checkout@v4
       - run: |
           python3 -m venv /tmp/sim
           . /tmp/sim/bin/activate
           pip install verilator==5.48.0
-          make check
-          grep '^PASS N=' reports/results.txt > build/expected.log
-          diff build/expected.log build/runs.log
+          make check-archive
           python3 tb/wave.py
           diff reports/trace.csv build/trace.csv
           diff reports/wave.svg build/wave.svg

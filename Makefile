@@ -33,9 +33,10 @@ test:
 
 synth: validate-ports
 	@mkdir -p build
+	@: >build/cells.log
 	@set -e; for n in $$PORTS; do \
 	  yosys -ql build/synth$$n.log -p "read_verilog -sv rtl/rr_arbiter.sv; chparam -set N $$n rr_arbiter; synth -noabc -top rr_arbiter; check -assert; stat"; \
-	  echo "N=$$n $$(grep 'Number of cells:' build/synth$$n.log | tail -1)"; \
+	  echo "N=$$n $$(grep 'Number of cells:' build/synth$$n.log | tail -1)" | tee -a build/cells.log; \
 	done
 
 clean:
@@ -44,16 +45,24 @@ clean:
 .PHONY: negative
 negative:
 	@mkdir -p build
+	@: >build/detections.log
 	@$(VERILATOR) --binary --assert -j 3 --top negative --Mdir build/bad tb/rr_sva.sv tb/negative.sv >build/negative.log
 	@set -e; ulimit -c 0; for p in exclusive hold fair; do \
 	  if build/bad/Vnegative +$$p >build/$$p.log 2>&1; then echo "Missed $$p"; exit 1; fi; \
-	  grep -q "a_$$p" build/$$p.log || { cat build/$$p.log; exit 1; }; echo "PASS detected a_$$p"; \
+	  grep -q "a_$$p" build/$$p.log || { cat build/$$p.log; exit 1; }; echo "PASS detected a_$$p" | tee -a build/detections.log; \
 	done
 
 .PHONY: formal
-formal:
-	@set -f; bash formal/prove.sh $$PORTS
+formal: validate-ports
+	@mkdir -p build
+	@bash -fo pipefail -c 'bash formal/prove.sh $$PORTS | tee build/proofs.log'
 
 .PHONY: timing
 timing:
 	@bash timing/sweep.sh
+
+.PHONY: check-archive
+check-archive: check
+	@cat build/runs.log build/cells.log build/detections.log >build/results.log
+	diff -ub reports/results.txt build/results.log
+	diff -u reports/formal.txt build/proofs.log

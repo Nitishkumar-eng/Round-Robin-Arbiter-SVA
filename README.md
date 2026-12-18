@@ -137,6 +137,17 @@ At a **2 ns clock target** in Nangate45 typical, 32 ports meet setup timing with
 
 Run `make timing` separately for the mapped pre-layout sweep. The simulation and formal configurations above are unchanged.
 
+## Regression baseline
+
+Run `make check-archive` with the default ports and seeds to repeat the CI comparison. It runs `make check`, then compares the following files without changing the archived results.
+
+| Fresh output | Archive | Checks |
+| --- | --- | --- |
+| `build/results.log` | [Simulation and synthesis](reports/results.txt) | Every counter for all 30 runs, six generic cell counts and three named fault detections |
+| `build/proofs.log` | [Formal results](reports/formal.txt) | Both safety proofs and the exact bypass witness at each size |
+
+Missing, extra or changed rows fail the comparison. The numerical summary tolerates differences in whitespace width. CI prints a unified diff and uploads the logs even on failure. Use `make check` for custom sweeps. The waveform and mapped timing checks run separately.
+
 ## Run locally
 
 Use Python 3 with venv, GNU Make, a C++ compiler and Yosys. From the repository root on Linux run
