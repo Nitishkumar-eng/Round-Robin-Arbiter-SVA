@@ -6,11 +6,64 @@
 
 When several clients share a bus, who gets the next transfer? This arbiter starts after the last client served, skips inactive ports and wraps around. If the receiver stalls, the winner keeps its grant until the transfer completes or reset cancels it.
 
-[RTL](rtl/rr_arbiter.sv) · [Assertions](tb/rr_sva.sv) · [Scoreboard](tb/tb.sv) · [Recorded results](reports/results.txt) · [Run locally](#run-locally)
+[Architecture](#architecture) · [RTL](rtl/rr_arbiter.sv) · [Assertions](tb/rr_sva.sv) · [Scoreboard](tb/tb.sv) · [Recorded results](reports/results.txt) · [Run locally](#run-locally)
+
+## Architecture
+
+The [arbiter](rtl/rr_arbiter.sv) stores two N-bit values. **Mask** remembers where the next search starts. **Held** remembers which client owns a stalled transfer.
+
+```mermaid
+flowchart TD
+    R["Requests · req"] --> A["Filter requests by mask"]
+    M["Priority mask register"] --> A
+    A --> W["Use eligible requests if any"]
+    R -->|Wrap to all requests| W
+    W --> E["Select lowest set bit"]
+    E --> G["Grant mux"]
+    H["Held grant register"] -->|Override new winner| G
+    G --> O["One-hot grant or zero"]
+    O --> U["Update state on rising edge"]
+    T["Receiver ready"] --> U
+    U -->|On acceptance| M
+    U -->|Capture on stall, clear on ready| H
+    R -.-> V["SVA checker and reference scoreboard"]
+    T -.-> V
+    O -.-> V
+    classDef reg fill:#153550,color:#fff,stroke:#7696ad
+    classDef check fill:#08665e,color:#fff,stroke:#69bbae
+    class M,H reg
+    class V check
+```
+
+Solid arrows show hardware connections. Dashed arrows carry observations to the [assertions](tb/rr_sva.sv) and [scoreboard](tb/tb.sv) in simulation. Reset forces the grant low and restores both registers on the rising edge.
+
+For example, when port 1 transfers, `grant = 0010` sets the next mask to `1100`. If port 3 and port 0 both request access, port 3 wins. If only port 0 requests access, the masked vector is empty and the search wraps to port 0.
+
+## Four-port waveform
 
 ![Sampled grants during rotation, backpressure and reset](reports/wave.svg)
 
 In cycles 7–9, port 1 owns the grant while ready is low. All four requests return in cycle 10. Port 1 completes its transfer before port 2 wins in cycle 11. [Raw samples](reports/trace.csv)
+
+<details>
+<summary>Inspect the first ten cycles after reset</summary>
+
+Bit 0 is the rightmost bit. Cycle 6 shows that an idle cycle preserves priority. Cycles 7–9 show that a stalled grant stays with its owner.
+
+| Cycle | Request | Ready | Grant | Outcome |
+| ---: | :---: | :---: | :---: | --- |
+| 1 | `1111` | 1 | `0001` | Port 0 transfers |
+| 2 | `1111` | 1 | `0010` | Port 1 transfers |
+| 3 | `1111` | 1 | `0100` | Port 2 transfers |
+| 4 | `1111` | 1 | `1000` | Port 3 transfers |
+| 5 | `1111` | 1 | `0001` | Port 0 transfers |
+| 6 | `0000` | 1 | `0000` | Idle |
+| 7 | `1111` | 0 | `0010` | Port 1 holds the grant |
+| 8 | `0010` | 0 | `0010` | Port 1 holds the grant |
+| 9 | `0010` | 0 | `0010` | Port 1 holds the grant |
+| 10 | `1111` | 1 | `0010` | Port 1 transfers |
+
+</details>
 
 ## Interface and implementation
 
